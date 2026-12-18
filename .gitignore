@@ -1,0 +1,6 @@
+# Google Apps Script for the waitlist: kept locally, it lives in Google, not on the website
+google-apps-script/
+
+# macOS and editor files
+.DS_Store
+.vscode/
