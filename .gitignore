@@ -4,3 +4,6 @@ google-apps-script/
 # macOS and editor files
 .DS_Store
 .vscode/
+
+# Signup exports (e.g. Form_Submitters.csv): personal data, never commit
+*.csv
