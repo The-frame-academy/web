@@ -89,10 +89,12 @@ a { color: inherit; }
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease;
 }
 .menu-open .mobile-menu { opacity: 1; visibility: visible; }
+/* Keep the logo and the close (X) button above the open menu, at the top of the screen */
+.menu-open .site-header { position: fixed; z-index: 50; }
 .mobile-menu .nav-link { margin: 0; font-size: 28px; }
 .mobile-menu .socials { margin: 0; gap: 36px; }
 .mobile-menu .socials a { width: 24px; height: 24px; }
-.mobile-menu .btn-gold { white-space: normal; text-align: center; padding: 12px 32px; }
+.mobile-menu .btn-gold { white-space: normal; text-align: center; padding: 12px 32px; text-wrap: balance; }
 body.menu-open { overflow: hidden; }
 
 /* ---------- Hero sections ---------- */
@@ -202,14 +204,20 @@ body.menu-open { overflow: hidden; }
   .burger { display: block; }
   .site-header { padding: 24px 6vw; }
   .logo img { width: 300px; }
-  .hero { padding: 180px 6vw 100px; }
+  .hero { min-height: 100svh; padding: 140px 6vw 100px; justify-content: center; }
+  .hero--waitlist { justify-content: flex-start; }
+  .display { font-size: clamp(40px, 6.4vw, 52px); }
 }
 @media (max-width: 640px) {
-  .logo img { width: 210px; }
-  .hero { min-height: 100svh; padding: 150px 6vw 80px; justify-content: flex-start; }
+  .logo img { width: 240px; }
+  /* Content sits in the middle of the photo instead of the top half */
+  .hero { min-height: 100svh; padding: 120px 6vw 72px; justify-content: center; }
   .hero .btn-olive { min-width: 0; width: 100%; max-width: 341px; height: 60px; padding: 0 24px; margin-bottom: 44px; }
   .display { margin-bottom: 24px; }
-  .hero--waitlist { padding-top: 130px; }
+  /* Even line lengths, no single word left on the last line */
+  .display, .lede, .page-title { text-wrap: balance; }
+  .hero--waitlist { padding-top: 130px; justify-content: flex-start; }
+  .site-footer { min-height: 0; padding: 36px 6vw 44px; }
   .intro { text-align: left; }
   .form-card { padding: 28px 22px; }
   .field-row { flex-direction: column; gap: 0; }

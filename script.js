@@ -2,19 +2,26 @@
 (function () {
   var burger = document.querySelector('.burger');
   if (!burger) return;
-  burger.addEventListener('click', function () {
-    var open = document.body.classList.toggle('menu-open');
+  // The same button opens the menu and, shown as an X, closes it.
+  var setOpen = function (open) {
+    document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', function () {
+    setOpen(!document.body.classList.contains('menu-open'));
   });
   document.querySelectorAll('.mobile-menu a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      document.body.classList.remove('menu-open');
-      burger.setAttribute('aria-expanded', 'false');
-    });
+    a.addEventListener('click', function () { setOpen(false); });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); }
+    if (e.key === 'Escape') setOpen(false);
   });
+  // Close it if the window is widened to the desktop layout, which has no X.
+  var desktop = window.matchMedia('(min-width: 1081px)');
+  var onWide = function () { if (desktop.matches) setOpen(false); };
+  if (desktop.addEventListener) desktop.addEventListener('change', onWide);
+  else if (desktop.addListener) desktop.addListener(onWide);
 })();
 
 // Waiting-list form
