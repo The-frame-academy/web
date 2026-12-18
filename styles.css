@@ -100,10 +100,11 @@ body.menu-open { overflow: hidden; }
 /* ---------- Hero sections ---------- */
 .hero {
   position: relative; overflow: hidden;
-  min-height: clamp(640px, 116vh, 1150px);
+  min-height: max(640px, 100svh);
   display: flex; flex-direction: column; align-items: center;
   text-align: center;
-  padding: 228px var(--gutter) 120px;
+  padding: 120px var(--gutter) 64px;
+  justify-content: center; /* content centred on the photo, one screen tall */
 }
 .hero-bg, .hero-bg img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -131,15 +132,14 @@ body.menu-open { overflow: hidden; }
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--dark);
-  min-height: 197px;
-  padding: 41px var(--gutter) 60px;
+  padding: 26px var(--gutter);
 }
 .footer-row {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
 }
 .footer-email {
   font-family: var(--serif-display); font-weight: 400;
-  font-size: 27px; line-height: 1.17; letter-spacing: -0.02em;
+  font-size: 22px; line-height: 1.17; letter-spacing: -0.02em;
   color: var(--lavender); text-decoration: none; margin: 0;
 }
 .footer-email:hover { text-decoration: underline; }
@@ -147,7 +147,7 @@ body.menu-open { overflow: hidden; }
 .footer-row .socials a { color: var(--olive); width: 20px; height: 20px; }
 
 /* ---------- Waiting list page ---------- */
-.hero--waitlist { min-height: clamp(700px, 107vh, 1100px); padding-top: 160px; }
+.hero--waitlist { min-height: clamp(700px, 107vh, 1100px); padding-top: 160px; padding-bottom: 120px; justify-content: flex-start; }
 .hero--waitlist .hero-bg img { filter: grayscale(1); }
 .hero--waitlist .hero-bg::after { opacity: .39; }
 .hero--waitlist .hero-content { max-width: 810px; }
@@ -217,10 +217,10 @@ body.menu-open { overflow: hidden; }
   /* Even line lengths, no single word left on the last line */
   .display, .lede, .page-title { text-wrap: balance; }
   .hero--waitlist { padding-top: 130px; justify-content: flex-start; }
-  .site-footer { min-height: 0; padding: 36px 6vw 44px; }
+  .site-footer { padding: 22px 6vw 26px; }
   .intro { text-align: left; }
   .form-card { padding: 28px 22px; }
   .field-row { flex-direction: column; gap: 0; }
-  .footer-email { font-size: 23px; }
+  .footer-email { font-size: 20px; }
   .mobile-menu .nav-link { font-size: 24px; }
 }
